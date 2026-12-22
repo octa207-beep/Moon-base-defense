@@ -1,0 +1,46 @@
+{
+  "name": "moon-base-defense",
+  "productName": "Moon Base Defense",
+  "description": "Pixel-art typing game: defend the moon base from falling meteors.",
+  "author": "Moon Base Defense",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "app": "vite build && electron .",
+    "dist:win": "vite build && electron-builder --win portable nsis --x64"
+  },
+  "build": {
+    "appId": "local.moonbasedefense.game",
+    "productName": "Moon Base Defense",
+    "directories": { "output": "release" },
+    "electronDist": "node_modules/electron/dist",
+    "electronVersion": "45.8.2",
+    "files": ["dist/**/*", "electron/**/*", "package.json"],
+    "win": { "icon": "electron/icon.png" },
+    "portable": { "artifactName": "MoonBaseDefense-Portable.exe" },
+    "nsis": {
+      "artifactName": "MoonBaseDefense-Setup.exe",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Moon Base Defense"
+    }
+  },
+  "dependencies": {
+    "phaser": "^3.88.0"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "typescript": "^5.6.0",
+    "vite": "^6.0.0"
+  }
+}
